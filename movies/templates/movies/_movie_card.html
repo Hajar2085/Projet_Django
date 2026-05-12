@@ -1,0 +1,29 @@
+<div class="card h-100 shadow movie-card text-decoration-none">
+    {% if movie.poster %}
+        <img src="{{ movie.poster.url }}" class="card-img-top" alt="Affiche de {{ movie.title }}" style="height: 300px; object-fit: cover;">
+    {% else %}
+        <div class="card-img-top bg-black d-flex flex-column align-items-center justify-content-center border-bottom border-dark" style="height: 300px;">
+            <i class="bi bi-film text-primary opacity-25" style="font-size: 5rem;"></i>
+            <span class="text-muted small mt-2">Aucune affiche</span>
+        </div>
+    {% endif %}
+    <div class="card-body d-flex flex-column">
+        <h5 class="card-title fw-bold text-white mb-1">{{ movie.title }}</h5>
+        <div class="text-primary small mb-3 d-flex justify-content-between">
+            <span>{{ movie.year|default:"N/A" }}</span>
+            <span>{{ movie.country|default:"" }}</span>
+        </div>
+        
+        <p class="card-text text-muted flex-grow-1 line-clamp" style="font-size: 0.9rem;">
+            {{ movie.synopsis|truncatewords:20|default:"Aucun synopsis fourni." }}
+        </p>
+        
+        <div class="mb-3 d-flex flex-wrap gap-2">
+            {% for genre in movie.genres.all|slice:":2" %}
+                <span class="badge border border-dark text-muted fw-normal">{{ genre.name }}</span>
+            {% endfor %}
+        </div>
+        
+        <a href="{% url 'movie_detail' movie.pk %}" class="btn btn-outline-primary btn-sm w-100 mt-auto text-uppercase tracking-wide"><i class="bi bi-film"></i> Découvrir</a>
+    </div>
+</div>

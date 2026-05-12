@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+    --gold: #d4af37;
+    --gold-hover: #e5c35b;
+    --black-bg: #0d0d0d;
+    --black-card: #161616;
+    --text-primary: #e0e0e0;
+    --text-muted: #8a8a8a;
+    --border-dark: #2a2a2a;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--black-bg);
+    color: var(--text-primary);
+}
+
+
+.bg-dark {
+    background-color: var(--black-card) !important;
+}
+
+.border-dark {
+    border-color: var(--border-dark) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+.text-primary {
+    color: var(--gold) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.btn-primary {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: var(--black-bg);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary:hover {
+    background-color: var(--gold-hover);
+    border-color: var(--gold-hover);
+    color: var(--black-bg);
+}
+
+.btn-outline-primary {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--gold);
+    color: var(--black-bg);
+}
+
+/* Composants de Carte Premium */
+.card {
+    background-color: var(--black-card);
+    border: 1px solid var(--border-dark);
+    color: var(--text-primary);
+    border-radius: 8px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.movie-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.card-header, .card-footer {
+    background-color: transparent;
+    border-color: var(--border-dark);
+}
+
+.list-group-item {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-dark);
+}
+
+/* Formulaires stylisés sombres */
+.form-control, .form-select {
+    background-color: #111111;
+    border: 1px solid var(--border-dark);
+    color: var(--text-primary) !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--black-bg);
+    border-color: var(--gold);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.2);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+/* Barre de navigation */
+.navbar {
+    background-color: rgba(13, 13, 13, 0.95) !important;
+    border-bottom: 1px solid var(--border-dark);
+    backdrop-filter: blur(5px);
+}
+
+.navbar-brand {
+    color: var(--gold) !important;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    color: var(--text-primary) !important;
+    transition: color 0.2s ease;
+}
+.nav-link:hover {
+    color: var(--gold) !important;
+}
+
+/* Système de notation par étoiles Interactif */
+.star-rating {
+    display: inline-flex;
+    gap: 4px;
+}
+.star-rating i {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.15s ease-in-out, transform 0.15s;
+}
+.star-rating i.hover-gold, .star-rating i.active-gold {
+    color: var(--gold) !important;
+}
+.star-rating i:hover {
+    transform: scale(1.1);
+}
+
+/* Misc */
+.badge.bg-primary {
+    background-color: var(--gold) !important;
+    color: var(--black-bg) !important;
+}

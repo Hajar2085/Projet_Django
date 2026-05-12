@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Inscription - Arise Hunter{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-6">
+        <div class="card shadow border-dark">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="display-4 text-primary mb-2"><i class="bi bi-person-plus"></i></div>
+                    <h2 class="fw-bold text-white">Rejoindre Arise Hunter</h2>
+                    <p class="text-muted">Commencez votre voyage cinématographique</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ field.errors|striptags }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    
+                    <div class="d-grid gap-2 mb-4 mt-4">
+                        <button type="submit" class="btn btn-primary py-2 text-uppercase fw-bold tracking-wide">
+                            Créer mon compte
+                        </button>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="text-muted small mb-0">Déjà membre ? 
+                            <a href="{% url 'login' %}" class="text-primary text-decoration-none fw-bold">Se connecter</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling for Django generated inputs to match the theme */
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+        background-color: #111111 !important;
+        border: 1px solid #2a2a2a !important;
+        color: #e0e0e0 !important;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        width: 100%;
+        display: block;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    
+    input[type="checkbox"], input[type="radio"] {
+        accent-color: #d4af37;
+        cursor: pointer;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #d4af37 !important;
+        outline: none;
+        box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.2);
+    }
+</style>
+{% endblock %}

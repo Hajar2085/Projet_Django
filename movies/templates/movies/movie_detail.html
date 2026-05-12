@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% block title %}{{ movie.title }} - Critique-Films{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% url 'movie_list' %}" class="text-decoration-none text-muted p-0 hover-gold transition"><i class="bi bi-arrow-left"></i> Retour au catalogue</a>
+</div>
+
+<div class="row">
+    <!-- Colonne Affiche / Infos de base -->
+    <div class="col-md-4 col-lg-3 mb-4">
+        <div class="card shadow border-dark h-100">
+            <div class="card-body text-center bg-black d-flex flex-column justify-content-center align-items-center p-0 rounded-top overflow-hidden" style="min-height: 350px;">
+                {% if movie.poster %}
+                    <img src="{{ movie.poster.url }}" alt="{{ movie.title }}" class="img-fluid w-100 h-100" style="object-fit: cover; min-height: 350px;">
+                {% else %}
+                    <div class="py-5 w-100 d-flex flex-column justify-content-center align-items-center">
+                        <div class="display-2 text-primary mb-3"><i class="bi bi-film"></i></div>
+                        <h3 class="fw-bold text-white">{{ movie.title }}</h3>
+                        <h5 class="text-primary opacity-75">{{ movie.year|default:"" }}</h5>
+                    </div>
+                {% endif %}
+            </div>
+            <ul class="list-group list-group-flush border-top border-dark">
+                <li class="list-group-item bg-dark border-0 border-bottom border-dark"><strong class="text-primary"><i class="bi bi-person-video"></i> Réalisateur</strong><br>{{ movie.director }}</li>
+                <li class="list-group-item bg-dark border-0 border-bottom border-dark"><strong class="text-primary"><i class="bi bi-globe"></i> Origine</strong><br>{{ movie.country }}</li>
+                <li class="list-group-item bg-dark border-0 border-bottom border-dark"><strong class="text-primary"><i class="bi bi-clock"></i> Durée</strong><br>{{ movie.duration }} min</li>
+                <li class="list-group-item bg-dark border-0"><strong class="text-primary"><i class="bi bi-calendar-event"></i> Sortie</strong><br>{{ movie.release_date|date:"d M Y"|default:"-" }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Colonne Détails & Synopsis -->
+    <div class="col-md-8 col-lg-9">
+        <div class="card shadow border-dark mb-4 h-100">
+            <div class="card-body p-4 p-lg-5">
+                <div class="mb-4">
+                    {% for genre in movie.genres.all %}
+                        <span class="badge border border-primary text-primary fs-6 me-2 fw-normal px-3 py-2">{{ genre.name }}</span>
+                    {% endfor %}
+                </div>
+                
+                <h4 class="fw-bold text-primary border-bottom border-dark pb-2 mb-4">L'intrigue</h4>
+                <p class="fs-5 text-white opacity-75" style="line-height: 1.8;">{{ movie.synopsis|default:"Aucun synopsis fourni." }}</p>
+                
+                <h5 class="fw-bold text-primary mt-5 border-bottom border-dark pb-2 mb-4">À l'affiche</h5>
+                <p class="text-white opacity-75 fs-5">{{ movie.actors|default:"Non spécifié" }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Section Critiques -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow border-dark">
+            <div class="card-body p-4 p-lg-5">
+                <h4 class="mb-4 fw-bold text-primary border-bottom border-dark pb-3"><i class="bi bi-chat-quote"></i> Le verdict de l'Audience</h4>
+                
+                <!-- Zone du Formulaire -->
+                {% if user.is_authenticated %}
+                    <div class="mb-5 bg-black border border-dark p-4 rounded-3">
+                        <h5 class="fw-bold text-white mb-3">Rédigez votre critique globale</h5>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <!-- Notation JS Vanilla -->
+                            <div class="mb-3">
+                                <label class="form-label text-primary fw-bold">Note de l'œuvre</label><br>
+                                <div class="star-rating mb-1">
+                                    <i class="bi bi-star" data-value="1"></i>
+                                    <i class="bi bi-star" data-value="2"></i>
+                                    <i class="bi bi-star" data-value="3"></i>
+                                    <i class="bi bi-star" data-value="4"></i>
+                                    <i class="bi bi-star" data-value="5"></i>
+                                </div>
+                                <div class="small text-muted">Sélectionnez une note requise</div>
+                                <!-- Champ Django (Caché) -->
+                                {{ review_form.rating }}
+                                {% if review_form.rating.errors %}
+                                    <div class="text-danger small mt-1">{{ review_form.rating.errors }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label text-primary fw-bold">Rapport au film</label>
+                                    {{ review_form.status }}
+                                </div>
+                                <div class="col-md-8 mb-3">
+                                    <label class="form-label text-primary fw-bold">Critique détaillée</label>
+                                    {{ review_form.text }}
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-end mt-2">
+                                <button type="submit" class="btn btn-primary px-5 py-2 text-uppercase tracking-wide">Publier <i class="bi bi-send"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                {% else %}
+                    <div class="alert bg-black border-dark text-center py-4 mb-5">
+                        <p class="text-muted mb-3 fs-5">Faites part de votre position aux autres spectateurs</p>
+                        <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-outline-primary fw-bold">Identifiez-vous pour évaluer</a>
+                    </div>
+                {% endif %}
+
+                <!-- Liste des critiques -->
+                {% for review in reviews %}
+                    <div class="card mb-3 bg-black border-dark shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <span class="fw-bold text-white fs-5"><i class="bi bi-person-fill text-muted me-1"></i> {{ review.user.username }}</span>
+                                </div>
+                                <div class="badge border border-primary text-primary px-3 py-2 fs-6">
+                                    {% if review.rating %}{{ review.rating }} <i class="bi bi-star-fill ms-1"></i>{% else %}{{ review.get_status_display|upper }}{% endif %}
+                                </div>
+                            </div>
+                            <p class="mb-4 text-white opacity-75 fs-6">{{ review.text }}</p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-dark">
+                                <small class="text-muted"><i class="bi bi-clock-history"></i> Rédigé le {{ review.created_at|date:"d M Y" }}</small>
+                                <div class="btn-group btn-group-sm rounded shadow-sm" role="group">
+                                    <button type="button" class="btn text-muted border-dark hover-gold"><i class="bi bi-hand-thumbs-up"></i> ({{ review.useful_count }})</button>
+                                    <button type="button" class="btn text-muted border-dark hover-gold"><i class="bi bi-hand-thumbs-down"></i> ({{ review.not_useful_count }})</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="text-center py-5 border border-dark border-dashed rounded bg-black">
+                        <p class="fs-5 text-muted mb-1">Silence absolu. Les spectateurs n'ont pas encore parlé.</p>
+                        <p class="text-primary opacity-50">Saisissez l'opportunité d'être le premier !</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block title %}Mon Profil - Arise Hunter{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow border-dark text-center p-4 h-100">
+            <div class="mb-3">
+                <div class="display-1 text-primary"><i class="bi bi-person-circle"></i></div>
+            </div>
+            <h3 class="fw-bold text-white mb-1">{{ user.username }}</h3>
+            <p class="text-muted small mb-4">Membre depuis {{ user.date_joined|date:"F Y" }}</p>
+            
+            <hr class="border-dark">
+            
+            <div class="row g-2 mt-2">
+                <div class="col-6">
+                    <div class="p-3 bg-black border border-dark rounded">
+                        <div class="h4 fw-bold text-primary mb-0">{{ user.reviews.count }}</div>
+                        <div class="small text-muted">Critiques</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 bg-black border border-dark rounded">
+                        <div class="h4 fw-bold text-primary mb-0">{{ user.profile.favorite_movies.count|default:"0" }}</div>
+                        <div class="small text-muted">Favoris</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8 mb-4">
+        <div class="card shadow border-dark">
+            <div class="card-header border-dark py-3">
+                <h5 class="mb-0 text-primary fw-bold"><i class="bi bi-gear me-2"></i>Paramètres du Profil</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    {% csrf_token %}
+                    <h6 class="text-muted text-uppercase small tracking-wide mb-3">Informations Personnelles</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-muted small">Nom d'utilisateur</label>
+                            {{ u_form.username }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-muted small">Email</label>
+                            {{ u_form.email }}
+                        </div>
+                    </div>
+                    
+                    <h6 class="text-muted text-uppercase small tracking-wide mt-4 mb-3">Détails du Profil</h6>
+                    
+                    <div class="mb-4">
+                        <label class="form-label text-muted small">Genres préférés</label>
+                        <div id="genres-container">
+                            {{ p_form.favorite_genres }}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-muted small">Thèmes favoris</label>
+                        {{ p_form.favorite_themes }}
+                        <div class="form-text text-muted small text-primary">{{ p_form.favorite_themes.help_text }}</div>
+                    </div>
+                    
+                    <div class="d-grid pt-3">
+                        <button type="submit" class="btn btn-primary py-2 text-uppercase fw-bold tracking-wide">
+                            Mettre à jour le profil
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling for profile form */
+    .form-label {
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Fixed styling for text inputs */
+    input[type="text"], input[type="email"], textarea {
+        background-color: #000 !important;
+        border: 1px solid #2a2a2a !important;
+        color: #fff !important;
+        padding: 0.75rem;
+        border-radius: 8px;
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    /* GENRES GRID FIX */
+    #id_favorite_genres {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 15px;
+        padding: 1.5rem;
+        background-color: #000;
+        border: 1px solid #2a2a2a;
+        border-radius: 8px;
+        list-style: none;
+        margin: 0;
+    }
+
+    /* Crucial: Override Bootstrap absolute positioning on checkboxes */
+    #id_favorite_genres input[type="checkbox"] {
+        position: relative !important;
+        margin-left: 0 !important;
+        margin-right: 10px !important;
+        width: 18px !important;
+        height: 18px !important;
+        cursor: pointer;
+        accent-color: #d4af37;
+        flex-shrink: 0;
+    }
+
+    #id_favorite_genres li, #id_favorite_genres div {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0;
+    }
+
+    #id_favorite_genres label {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0;
+        cursor: pointer;
+        color: #ccc;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    #id_favorite_genres label:hover {
+        color: #d4af37;
+    }
+
+    .form-text.text-primary {
+        font-size: 0.75rem;
+        opacity: 0.8;
+    }
+</style>
+{% endblock %}
